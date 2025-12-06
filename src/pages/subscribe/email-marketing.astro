@@ -1,0 +1,145 @@
+---
+// Layout
+import BaseLayout from "@/layouts/BaseLayout.astro";
+// Fundations
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Button from "@/components/fundations/elements/Button.astro";
+---
+
+<BaseLayout 
+  title="Inbox Optima: Double Your Clicks & Conversions | MindMekka"
+  description="Get the free AI email marketing guide. Learn how to use AI to boost open rates, click-through rates, and conversions in your email campaigns."
+>
+  <section class="py-20 md:py-32 bg-gradient-to-br from-base-950 via-base-900 to-base-950 min-h-[80vh] relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(236,72,153,0.15),transparent_50%)]"></div>
+    
+    <Wrapper variant="standard" class="relative">
+      <div class="max-w-2xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-12">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-500/20 text-accent-400 text-sm font-medium mb-6">
+            📧 Free Email Marketing Guide
+          </div>
+          <Text tag="h1" variant="display2XL" class="text-white font-bold mb-4">
+            Inbox Optima: <span class="text-accent-400">Double Your Clicks</span>
+          </Text>
+          <Text tag="p" variant="textLG" class="text-base-300 mb-6">
+            The complete AI guide to transforming your email marketing. Learn how to use AI to boost open rates, write converting copy, and automate your campaigns.
+          </Text>
+          <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/10 border border-white/10">
+            <span class="text-2xl">🤖</span>
+            <Text tag="span" variant="textSM" class="text-base-300">
+              AI Strategies • Prompt Templates • Real Results
+            </Text>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form class="space-y-6 p-8 md:p-12 rounded-3xl bg-white/5 backdrop-blur border border-white/10">
+          <div>
+            <label for="firstName" class="block text-sm font-bold text-white uppercase tracking-wide mb-2">
+              First Name
+            </label>
+            <input
+              type="text"
+              id="firstName"
+              name="firstName"
+              required
+              class="w-full px-4 py-3 rounded-xl border border-white/20 bg-white/10 text-white placeholder-base-400 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all"
+              placeholder="Your first name"
+            />
+          </div>
+          
+          <div>
+            <label for="email" class="block text-sm font-bold text-white uppercase tracking-wide mb-2">
+              Email Address
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              class="w-full px-4 py-3 rounded-xl border border-white/20 bg-white/10 text-white placeholder-base-400 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all"
+              placeholder="you@example.com"
+            />
+          </div>
+
+          <Button variant="accent" size="lg" class="w-full">
+            Get Inbox Optima Free
+          </Button>
+
+          <Text tag="p" variant="textXS" class="text-base-500 text-center">
+            Instant access to the full guide. Plus weekly marketing insights. Unsubscribe anytime.
+          </Text>
+        </form>
+
+        <!-- What's Inside -->
+        <div class="mt-16">
+          <Text tag="h2" variant="textSM" class="text-white font-bold uppercase mb-8 text-center">
+            What's Inside the Guide
+          </Text>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-white/5 border border-white/10">
+              <span class="text-accent-400 font-bold">01</span>
+              <div>
+                <Text tag="h3" variant="textSM" class="text-white font-bold">The AI Revolution</Text>
+                <Text tag="p" variant="textXS" class="text-base-400">Why traditional email marketing is failing and how AI changes everything.</Text>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-white/5 border border-white/10">
+              <span class="text-accent-400 font-bold">02</span>
+              <div>
+                <Text tag="h3" variant="textSM" class="text-white font-bold">Subject Line Mastery</Text>
+                <Text tag="p" variant="textXS" class="text-base-400">AI prompts and techniques to write subject lines that get opened.</Text>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-white/5 border border-white/10">
+              <span class="text-accent-400 font-bold">03</span>
+              <div>
+                <Text tag="h3" variant="textSM" class="text-white font-bold">Converting Copy</Text>
+                <Text tag="p" variant="textXS" class="text-base-400">How to use AI to write email body copy that drives clicks and sales.</Text>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-white/5 border border-white/10">
+              <span class="text-accent-400 font-bold">04</span>
+              <div>
+                <Text tag="h3" variant="textSM" class="text-white font-bold">Optimization & Testing</Text>
+                <Text tag="p" variant="textXS" class="text-base-400">Continuous improvement with AI-powered A/B testing and analytics.</Text>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="mt-16 grid grid-cols-3 gap-4 text-center">
+          <div>
+            <Text tag="p" variant="displayXS" class="text-accent-400 font-bold">2x</Text>
+            <Text tag="p" variant="textXS" class="text-base-500">Click Rates</Text>
+          </div>
+          <div>
+            <Text tag="p" variant="displayXS" class="text-accent-400 font-bold">50%+</Text>
+            <Text tag="p" variant="textXS" class="text-base-500">Open Rates</Text>
+          </div>
+          <div>
+            <Text tag="p" variant="displayXS" class="text-accent-400 font-bold">$42</Text>
+            <Text tag="p" variant="textXS" class="text-base-500">ROI per $1</Text>
+          </div>
+        </div>
+
+        <!-- Other Lead Magnet -->
+        <div class="mt-16 text-center p-6 rounded-2xl bg-white/5 border border-white/10">
+          <Text tag="p" variant="textXS" class="text-base-400 mb-2">
+            Looking for productivity instead?
+          </Text>
+          <a href="/subscribe" class="text-accent-400 hover:text-accent-300 text-sm font-medium transition-colors">
+            Get the Better Morning Blueprint →
+          </a>
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+</BaseLayout>
+
+
+

@@ -1,31 +1,44 @@
 ---
 import { AstroSeo } from "@astrolib/seo";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = "MindMekka | Systems and Tools for Modern Entrepreneurs",
+  description = "Get practical playbooks, integrated apps, and e-learning for builders. Trusted by 150,000+ students to build businesses, not just audiences."
+} = Astro.props;
+
+const siteUrl = "https://mindmekka.com";
+const currentPath = Astro.url.pathname;
 ---
 
 <AstroSeo
-  title="Your Page Title"
-  description="A detailed description of your page content."
-  canonical="https://yourwebsite.com/current-page"
+  title={title}
+  description={description}
+  canonical={`${siteUrl}${currentPath}`}
   openGraph={{
-    url: "https://yourwebsite.com/current-page",
-    title: "Your Page Title",
-    description: "A detailed description of your page content.",
+    url: `${siteUrl}${currentPath}`,
+    title: title,
+    description: description,
     images: [
       {
-        url: "https://yourwebsite.com/og-image.jpg",
+        url: `${siteUrl}/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: "Open Graph Image Alt",
+        alt: "MindMekka - Build your business, not just your audience",
         type: "image/jpeg",
       },
     ],
-    site_name: "Your Site Name",
+    site_name: "MindMekka",
     type: "website",
     locale: "en_US",
   }}
   twitter={{
-    handle: "@yourhandle",
-    site: "@yourwebsite",
+    handle: "@mindmekka",
+    site: "@mindmekka",
     cardType: "summary_large_image",
   }}
 />

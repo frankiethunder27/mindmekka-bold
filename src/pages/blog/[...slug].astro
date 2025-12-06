@@ -1,0 +1,105 @@
+---
+// Layout
+import BaseLayout from "@/layouts/BaseLayout.astro";
+// Fundations
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Button from "@/components/fundations/elements/Button.astro";
+// Content
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: post,
+  }));
+}
+
+const post = Astro.props;
+const { Content } = await post.render();
+---
+
+<BaseLayout 
+  title={`${post.data.title} | MindMekka`}
+  description={post.data.description}
+>
+  <article>
+    <!-- Header -->
+    <header class="py-20 md:py-28 bg-gradient-to-b from-base-50 to-white">
+      <Wrapper variant="standard">
+        <div class="max-w-3xl">
+          <a href="/blog" class="inline-flex items-center gap-2 text-accent-500 hover:text-accent-600 text-sm font-medium mb-8 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+            </svg>
+            Back to Blog
+          </a>
+          
+          <div class="flex items-center gap-3 mb-6">
+            <Text tag="span" variant="textXS" class="text-base-500">
+              {post.data.pubDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+            </Text>
+            <span class="text-base-300">•</span>
+            <Text tag="span" variant="textXS" class="text-base-500">
+              {post.data.author}
+            </Text>
+          </div>
+          
+          <Text tag="h1" variant="display2XL" class="text-base-900 font-bold mb-6">
+            {post.data.title}
+          </Text>
+          
+          <Text tag="p" variant="textLG" class="text-base-600">
+            {post.data.description}
+          </Text>
+
+          {post.data.tags.length > 0 && (
+            <div class="flex flex-wrap gap-2 mt-6">
+              {post.data.tags.map(tag => (
+                <span class="text-xs px-3 py-1 rounded-full bg-accent-100 text-accent-700 font-medium">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </Wrapper>
+    </header>
+
+    <!-- Content -->
+    <section class="py-12 md:py-16">
+      <Wrapper variant="standard">
+        <div class="max-w-3xl">
+          <Wrapper variant="prose">
+            <Content />
+          </Wrapper>
+        </div>
+      </Wrapper>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="py-16 bg-base-50 border-t border-base-200">
+      <Wrapper variant="standard">
+        <div class="max-w-3xl flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div>
+            <Text tag="h3" variant="textLG" class="text-base-900 font-bold mb-2">
+              Want more like this?
+            </Text>
+            <Text tag="p" variant="textSM" class="text-base-600">
+              Subscribe for weekly field notes, app updates, and early access.
+            </Text>
+          </div>
+          <Button variant="accent" size="md" isLink href="/subscribe">
+            Subscribe
+          </Button>
+        </div>
+      </Wrapper>
+    </section>
+  </article>
+</BaseLayout>
+
+
+
+
+

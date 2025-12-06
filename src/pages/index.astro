@@ -1,19 +1,233 @@
 ---
-// Fundation
+// Layout
 import BaseLayout from "@/layouts/BaseLayout.astro";
-// Sections
-import Intro from "@/components/landing/Intro.astro";
-import Projects from "@/components/landing/Projects.astro";
-import Work from "@/components/landing/Work.astro";
-import Education from "@/components/landing/Education.astro";
-import Speaking from "@/components/landing/Speaking.astro";
-import Social from "@/components/landing/Socials.astro";
+// Fundations
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Button from "@/components/fundations/elements/Button.astro";
+
+// Apps data
+const apps = [
+  {
+    name: "Content Planner",
+    description: "Map out your content calendar with smart scheduling and batch creation workflows.",
+    icon: "📅",
+  },
+  {
+    name: "System Builder",
+    description: "Design and document your business systems with modular templates.",
+    icon: "🔧",
+  },
+  {
+    name: "Launch Tracker",
+    description: "Track your product launches from ideation to ship with clear milestones.",
+    icon: "🚀",
+  },
+  {
+    name: "Growth Dashboard",
+    description: "Monitor key metrics and growth indicators in one unified view.",
+    icon: "📊",
+  },
+];
+
+// Programmes data
+const programmes = [
+  {
+    title: "Content Systems Mastery",
+    students: "45,000+",
+    description: "Build a sustainable content machine that runs without burning you out.",
+  },
+  {
+    title: "Solo Builder Blueprint",
+    students: "32,000+",
+    description: "From idea to revenue—a practical framework for indie entrepreneurs.",
+  },
+  {
+    title: "Marketing Automation",
+    students: "28,000+",
+    description: "Set up systems that grow your audience while you sleep.",
+  },
+];
 ---
-<BaseLayout>
-  <Intro />
-  <Projects />
-  <Work />
-  <Education />
-  <Speaking />
-  <Social />
+
+<BaseLayout 
+  title="MindMekka | Systems and Tools for Modern Entrepreneurs"
+  description="Get practical playbooks, integrated apps, and e-learning for builders. Trusted by 150,000+ students to build businesses, not just audiences."
+>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-accent-50 via-white to-accent-100/50"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(236,72,153,0.08),transparent_50%)]"></div>
+    <Wrapper variant="standard" class="relative pt-24 pb-32 md:pt-32 md:pb-40">
+      <div class="max-w-4xl">
+        <Text tag="p" variant="textXS" class="text-accent-500 font-bold uppercase tracking-wider mb-4">
+          Trusted by 150,000+ students worldwide
+        </Text>
+        <Text tag="h1" variant="display2XL" class="text-base-900 font-bold mb-6">
+          Build your business,<br/>
+          <span class="text-accent-500">not just your audience.</span>
+        </Text>
+        <Text tag="p" variant="textLG" class="text-base-600 mb-10 max-w-2xl">
+          Practical playbooks, integrated systems, and field notes—backed by e-learning programmes trusted by builders around the world.
+        </Text>
+        <div class="flex flex-wrap gap-4">
+          <Button variant="accent" size="md" isLink href="/apps">
+            Explore Apps
+          </Button>
+          <Button variant="muted" size="md" isLink href="https://shop.mindmekka.com" target="_blank">
+            Visit Shop
+          </Button>
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- Social Proof Bar -->
+  <section class="bg-base-950 py-6">
+    <Wrapper variant="standard">
+      <div class="flex flex-wrap items-center justify-center gap-8 md:gap-16 text-center">
+        <div>
+          <Text tag="p" variant="displayXS" class="text-white font-bold">150K+</Text>
+          <Text tag="p" variant="textXS" class="text-base-400">Students</Text>
+        </div>
+        <div>
+          <Text tag="p" variant="displayXS" class="text-white font-bold">100+</Text>
+          <Text tag="p" variant="textXS" class="text-base-400">Countries</Text>
+        </div>
+        <div>
+          <Text tag="p" variant="displayXS" class="text-white font-bold">15+</Text>
+          <Text tag="p" variant="textXS" class="text-base-400">Programmes</Text>
+        </div>
+        <div>
+          <Text tag="p" variant="displayXS" class="text-white font-bold">4.8★</Text>
+          <Text tag="p" variant="textXS" class="text-base-400">Avg Rating</Text>
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- Programmes Section -->
+  <section class="py-20 md:py-28">
+    <Wrapper variant="standard">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-3 border-b pb-16 border-base-200">
+        <div class="md:sticky md:top-32 self-start">
+          <Text tag="h2" variant="textSM" class="text-base-900 font-bold uppercase mb-4">
+            Programmes
+          </Text>
+          <Text tag="p" variant="textSM" class="text-base-600 mb-6">
+            Ship faster with field-tested programmes designed for solo builders and small teams.
+          </Text>
+          <Button variant="default" size="sm" isLink href="/programmes">
+            View All Programmes
+          </Button>
+        </div>
+        <div class="md:col-span-2 space-y-8">
+          {programmes.map((programme, i) => (
+            <article class="group p-6 rounded-2xl bg-base-50 hover:bg-accent-50 transition-colors border border-base-100 hover:border-accent-200">
+              <div class="flex items-start justify-between gap-4 mb-3">
+                <Text tag="h3" variant="textLG" class="text-base-900 font-bold group-hover:text-accent-600 transition-colors">
+                  {programme.title}
+                </Text>
+                <Text tag="span" variant="textXS" class="text-accent-500 font-bold whitespace-nowrap">
+                  {programme.students} students
+                </Text>
+              </div>
+              <Text tag="p" variant="textSM" class="text-base-600">
+                {programme.description}
+              </Text>
+            </article>
+          ))}
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- Apps Section -->
+  <section class="py-20 md:py-28 bg-base-50">
+    <Wrapper variant="standard">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <Text tag="h2" variant="displaySM" class="text-base-900 font-bold mb-4">
+          A Suite of Tools for Modern Builders
+        </Text>
+        <Text tag="p" variant="textBase" class="text-base-600">
+          Simple, focused apps designed to solve specific problems without the bloat. Integrate them into your workflow to build, publish, and grow faster.
+        </Text>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {apps.map((app) => (
+          <article class="group p-8 bg-white rounded-2xl border border-base-200 hover:border-accent-300 hover:shadow-lg hover:shadow-accent-100/50 transition-all">
+            <div class="text-4xl mb-4">{app.icon}</div>
+            <Text tag="h3" variant="textLG" class="text-base-900 font-bold mb-2 group-hover:text-accent-600 transition-colors">
+              {app.name}
+            </Text>
+            <Text tag="p" variant="textSM" class="text-base-600">
+              {app.description}
+            </Text>
+          </article>
+        ))}
+      </div>
+      <div class="text-center mt-12">
+        <Button variant="accent" size="md" isLink href="/apps">
+          Explore All Apps
+        </Button>
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- Learn With MindMekka Section -->
+  <section class="py-20 md:py-28">
+    <Wrapper variant="standard">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-base-900 via-base-950 to-base-900 p-8 md:p-16">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(236,72,153,0.15),transparent_50%)]"></div>
+        <div class="relative grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <Text tag="h2" variant="displaySM" class="text-white font-bold mb-4">
+              Learn With MindMekka
+            </Text>
+            <Text tag="p" variant="textBase" class="text-base-300 mb-8">
+              We've helped over 150,000 students build skills in content, systems, and modern entrepreneurship. Our new course hub is under construction—subscribe for launch updates and early access.
+            </Text>
+            <div class="flex flex-wrap gap-4">
+              <Button variant="accent" size="md" isLink href="/subscribe">
+                Subscribe for Updates
+              </Button>
+              <Button variant="none" size="md" isLink href="/programmes" class="text-white hover:text-accent-400">
+                View Programmes →
+              </Button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-6 rounded-2xl bg-white/5 backdrop-blur border border-white/10">
+              <Text tag="p" variant="display2XL" class="text-accent-400 font-bold">150K+</Text>
+              <Text tag="p" variant="textSM" class="text-base-400">Students Worldwide</Text>
+            </div>
+            <div class="p-6 rounded-2xl bg-white/5 backdrop-blur border border-white/10">
+              <Text tag="p" variant="display2XL" class="text-accent-400 font-bold">100+</Text>
+              <Text tag="p" variant="textSM" class="text-base-400">Countries</Text>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- Lead Magnet CTA Section -->
+  <section class="py-20 md:py-28 bg-accent-500">
+    <Wrapper variant="standard">
+      <div class="text-center max-w-2xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 text-white text-sm font-medium mb-6">
+          📘 Free Download
+        </div>
+        <Text tag="h2" variant="displaySM" class="text-white font-bold mb-4">
+          Get the Better Morning Blueprint
+        </Text>
+        <Text tag="p" variant="textBase" class="text-accent-100 mb-8">
+          A complete 5-chapter guide to transforming your mornings and building sustainable habits. Free when you subscribe.
+        </Text>
+        <Button variant="default" size="lg" isLink href="/subscribe">
+          Get Free Blueprint
+        </Button>
+      </div>
+    </Wrapper>
+  </section>
 </BaseLayout>

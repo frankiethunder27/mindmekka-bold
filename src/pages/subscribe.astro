@@ -1,0 +1,155 @@
+---
+// Layout
+import BaseLayout from "@/layouts/BaseLayout.astro";
+// Fundations
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Button from "@/components/fundations/elements/Button.astro";
+---
+
+<BaseLayout 
+  title="Subscribe | MindMekka"
+  description="Join the MindMekka newsletter. Get field notes, app updates, and early access to new programmes delivered weekly. No spam, ever."
+>
+  <section class="py-20 md:py-32">
+    <Wrapper variant="standard">
+      <div class="max-w-2xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-12">
+          <Text tag="h1" variant="display2XL" class="text-base-900 font-bold mb-4">
+            Get the Better Morning Blueprint <span class="text-accent-500">FREE</span>
+          </Text>
+          <Text tag="p" variant="textLG" class="text-base-600 mb-6">
+            A complete guide to transforming your mornings and setting yourself up for success. Plus weekly field notes, app updates, and early access to new programmes.
+          </Text>
+          <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-accent-100 border border-accent-200">
+            <span class="text-2xl">📘</span>
+            <Text tag="span" variant="textSM" class="text-accent-700 font-medium">
+              5 Chapters • Actionable Strategies • Instant Download
+            </Text>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form class="space-y-6 p-8 md:p-12 rounded-3xl bg-base-50 border border-base-200">
+          <div>
+            <label for="firstName" class="block text-sm font-bold text-base-900 uppercase tracking-wide mb-2">
+              First Name
+            </label>
+            <input
+              type="text"
+              id="firstName"
+              name="firstName"
+              required
+              class="w-full px-4 py-3 rounded-xl border border-base-300 bg-white text-base-900 placeholder-base-400 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all"
+              placeholder="Your first name"
+            />
+          </div>
+          
+          <div>
+            <label for="email" class="block text-sm font-bold text-base-900 uppercase tracking-wide mb-2">
+              Email Address
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              class="w-full px-4 py-3 rounded-xl border border-base-300 bg-white text-base-900 placeholder-base-400 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all"
+              placeholder="you@example.com"
+            />
+          </div>
+
+          <Button variant="accent" size="lg" class="w-full">
+            Get Free Blueprint + Subscribe
+          </Button>
+
+          <Text tag="p" variant="textXS" class="text-base-500 text-center">
+            Instant access to the Better Morning Blueprint. Plus weekly insights. Unsubscribe anytime.
+          </Text>
+        </form>
+
+        <!-- What's Inside the Blueprint -->
+        <div class="mt-16">
+          <Text tag="h2" variant="textSM" class="text-base-900 font-bold uppercase mb-8 text-center">
+            What's Inside the Blueprint
+          </Text>
+          <div class="grid md:grid-cols-2 gap-4 mb-12">
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-base-50">
+              <span class="text-accent-500 font-bold">01</span>
+              <div>
+                <Text tag="h3" variant="textSM" class="text-base-900 font-bold">Why Mornings Matter</Text>
+                <Text tag="p" variant="textXS" class="text-base-600">The science of morning routines and their ripple effect.</Text>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-base-50">
+              <span class="text-accent-500 font-bold">02</span>
+              <div>
+                <Text tag="h3" variant="textSM" class="text-base-900 font-bold">Essential Elements</Text>
+                <Text tag="p" variant="textXS" class="text-base-600">Hydration, movement, mindfulness, and preparation.</Text>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-base-50">
+              <span class="text-accent-500 font-bold">03</span>
+              <div>
+                <Text tag="h3" variant="textSM" class="text-base-900 font-bold">Building Habits</Text>
+                <Text tag="p" variant="textXS" class="text-base-600">The habit loop, time blocking, and accountability.</Text>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-base-50">
+              <span class="text-accent-500 font-bold">04</span>
+              <div>
+                <Text tag="h3" variant="textSM" class="text-base-900 font-bold">Troubleshooting</Text>
+                <Text tag="p" variant="textXS" class="text-base-600">Overcoming common challenges and staying consistent.</Text>
+              </div>
+            </div>
+          </div>
+
+          <Text tag="h2" variant="textSM" class="text-base-900 font-bold uppercase mb-8 text-center">
+            Plus Weekly Updates
+          </Text>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="text-center p-6">
+              <div class="text-3xl mb-3">📝</div>
+              <Text tag="h3" variant="textSM" class="text-base-900 font-bold mb-2">
+                Field Notes
+              </Text>
+              <Text tag="p" variant="textXS" class="text-base-600">
+                Practical insights from building real businesses and systems.
+              </Text>
+            </div>
+            <div class="text-center p-6">
+              <div class="text-3xl mb-3">🔔</div>
+              <Text tag="h3" variant="textSM" class="text-base-900 font-bold mb-2">
+                App Updates
+              </Text>
+              <Text tag="p" variant="textXS" class="text-base-600">
+                Be first to know about new tools and features.
+              </Text>
+            </div>
+            <div class="text-center p-6">
+              <div class="text-3xl mb-3">🎯</div>
+              <Text tag="h3" variant="textSM" class="text-base-900 font-bold mb-2">
+                Early Access
+              </Text>
+              <Text tag="p" variant="textXS" class="text-base-600">
+                Get exclusive access to new programmes before anyone else.
+              </Text>
+            </div>
+          </div>
+        </div>
+
+        <!-- Other Lead Magnet -->
+        <div class="mt-12 text-center p-6 rounded-2xl bg-base-100 border border-base-200">
+          <Text tag="p" variant="textXS" class="text-base-500 mb-2">
+            More into marketing and business growth?
+          </Text>
+          <a href="/subscribe/email-marketing" class="text-accent-500 hover:text-accent-600 text-sm font-medium transition-colors">
+            Get Inbox Optima: AI Email Marketing Guide →
+          </a>
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+</BaseLayout>
+

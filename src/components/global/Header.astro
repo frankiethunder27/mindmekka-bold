@@ -1,0 +1,100 @@
+---
+// Fundations
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Button from "@/components/fundations/elements/Button.astro";
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/blog", label: "Blog" },
+  { href: "/tools", label: "Free Tools" },
+  { href: "/programmes", label: "Programmes" },
+  { href: "/links", label: "Links" },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-base-100">
+  <Wrapper variant="standard" class="py-4">
+    <nav class="flex items-center justify-between">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 group">
+        <span class="text-2xl font-bold tracking-tight text-base-900 group-hover:text-accent-500 transition-colors">
+          Mind<span class="text-accent-500 group-hover:text-base-900 transition-colors">Mekka</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-6">
+        {navLinks.map((link) => (
+          <Text
+            tag="a"
+            variant="textXS"
+            href={link.href}
+            class:list={[
+              "font-bold uppercase transition-colors",
+              currentPath === link.href 
+                ? "text-accent-500" 
+                : "text-base-900 hover:text-accent-500"
+            ]}
+          >
+            {link.label}
+          </Text>
+        ))}
+      </div>
+
+      <!-- CTA -->
+      <div class="hidden md:block">
+        <Button variant="accent" size="sm" isLink href="/subscribe">
+          Join Now
+        </Button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button 
+        id="mobile-menu-btn"
+        class="md:hidden p-2 text-base-900 hover:text-accent-500 transition-colors"
+        aria-label="Toggle menu"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden pt-4 pb-2 border-t border-base-100 mt-4">
+      <div class="flex flex-col gap-4">
+        {navLinks.map((link) => (
+          <Text
+            tag="a"
+            variant="textSM"
+            href={link.href}
+            class:list={[
+              "font-bold uppercase transition-colors",
+              currentPath === link.href 
+                ? "text-accent-500" 
+                : "text-base-900 hover:text-accent-500"
+            ]}
+          >
+            {link.label}
+          </Text>
+        ))}
+        <Button variant="accent" size="sm" isLink href="/subscribe" class="w-fit mt-2">
+          Join Now
+        </Button>
+      </div>
+    </div>
+  </Wrapper>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  
+  btn?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+  });
+</script>
+

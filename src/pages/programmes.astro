@@ -1,0 +1,158 @@
+---
+// Layout
+import BaseLayout from "@/layouts/BaseLayout.astro";
+// Fundations
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Button from "@/components/fundations/elements/Button.astro";
+
+const programmes = [
+  {
+    title: "Content Systems Mastery",
+    students: "45,000+",
+    duration: "6 weeks",
+    level: "Beginner",
+    description: "Build a sustainable content machine that runs without burning you out. Learn to batch create, schedule smartly, and repurpose across platforms.",
+    modules: ["Content Strategy Foundations", "Batch Creation Workflow", "Distribution Systems", "Analytics & Optimization"],
+  },
+  {
+    title: "Solo Builder Blueprint",
+    students: "32,000+",
+    duration: "8 weeks",
+    level: "Intermediate",
+    description: "From idea to revenue—a practical framework for indie entrepreneurs. Validate ideas, build MVPs, and launch products that people actually want.",
+    modules: ["Idea Validation", "MVP Development", "Launch Strategy", "Growth & Scale"],
+  },
+  {
+    title: "Marketing Automation",
+    students: "28,000+",
+    duration: "4 weeks",
+    level: "Intermediate",
+    description: "Set up systems that grow your audience while you sleep. Email sequences, social automation, and funnel optimization.",
+    modules: ["Email Marketing Foundations", "Automation Setup", "Funnel Design", "Conversion Optimization"],
+  },
+  {
+    title: "Product Launch Playbook",
+    students: "18,000+",
+    duration: "3 weeks",
+    level: "Advanced",
+    description: "The complete system for launching digital products. Pre-launch, launch week, and post-launch strategies that maximize impact.",
+    modules: ["Pre-Launch Buildup", "Launch Week Execution", "Post-Launch Optimization"],
+  },
+  {
+    title: "Systems Design for Creators",
+    students: "15,000+",
+    duration: "5 weeks",
+    level: "Intermediate",
+    description: "Design business systems that scale. SOPs, automation, and workflows that let you focus on creative work.",
+    modules: ["System Thinking", "SOP Creation", "Automation Tools", "Team Handoff"],
+  },
+  {
+    title: "Newsletter Growth Engine",
+    students: "12,000+",
+    duration: "4 weeks",
+    level: "Beginner",
+    description: "Build and grow an email list that becomes your most valuable business asset. From zero to 10K subscribers.",
+    modules: ["Newsletter Strategy", "Lead Magnets", "Growth Tactics", "Monetization"],
+  },
+];
+---
+
+<BaseLayout 
+  title="E-Learning Programmes for Entrepreneurs | MindMekka"
+  description="Explore hands-on training for solo builders and small teams. Learn actionable skills in content, systems, and entrepreneurship. New course hub coming soon."
+>
+  <!-- Hero -->
+  <section class="py-20 md:py-32 bg-gradient-to-b from-accent-50 to-white">
+    <Wrapper variant="standard">
+      <div class="max-w-3xl">
+        <Text tag="p" variant="textXS" class="text-accent-500 font-bold uppercase tracking-wider mb-4">
+          E-Learning Programmes
+        </Text>
+        <Text tag="h1" variant="display2XL" class="text-base-900 font-bold mb-6">
+          Practical Programmes for Builders
+        </Text>
+        <Text tag="p" variant="textLG" class="text-base-600 mb-8">
+          Our programmes are designed to give you actionable skills you can implement immediately. We focus on modular, hands-on lessons that help you ship work and see results.
+        </Text>
+        <div class="p-4 rounded-xl bg-accent-100 border border-accent-200 inline-flex items-center gap-4 flex-wrap">
+          <Text tag="p" variant="textSM" class="text-accent-700">
+            <strong>Now Live:</strong> Our centralised course hub is ready!
+          </Text>
+          <a href="https://coursehub.mindmekka.com" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-accent-600 hover:text-accent-800 transition-colors">
+            Visit Course Hub →
+          </a>
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- Programmes Grid -->
+  <section class="py-20 md:py-28">
+    <Wrapper variant="standard">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {programmes.map((programme) => (
+          <article class="group p-8 rounded-3xl bg-white border border-base-200 hover:border-accent-300 hover:shadow-xl hover:shadow-accent-100/30 transition-all">
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <Text tag="h2" variant="textLG" class="text-base-900 font-bold group-hover:text-accent-600 transition-colors">
+                {programme.title}
+              </Text>
+              <Text tag="span" variant="textXS" class="text-accent-500 font-bold whitespace-nowrap bg-accent-50 px-3 py-1 rounded-full">
+                {programme.students}
+              </Text>
+            </div>
+            
+            <div class="flex gap-4 mb-4">
+              <Text tag="span" variant="textXS" class="text-base-500">
+                ⏱️ {programme.duration}
+              </Text>
+              <Text tag="span" variant="textXS" class="text-base-500">
+                📊 {programme.level}
+              </Text>
+            </div>
+
+            <Text tag="p" variant="textSM" class="text-base-600 mb-6">
+              {programme.description}
+            </Text>
+
+            <div class="border-t border-base-100 pt-4">
+              <Text tag="p" variant="textXS" class="text-base-900 font-bold uppercase mb-2">
+                Modules
+              </Text>
+              <div class="flex flex-wrap gap-2">
+                {programme.modules.map((mod) => (
+                  <span class="text-xs px-2 py-1 rounded-md bg-base-100 text-base-600">
+                    {mod}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- Subscribe CTA -->
+  <section class="py-20 md:py-28 bg-base-950">
+    <Wrapper variant="standard">
+      <div class="text-center max-w-2xl mx-auto">
+        <Text tag="h2" variant="displaySM" class="text-white font-bold mb-4">
+          New Course Hub Coming Soon
+        </Text>
+        <Text tag="p" variant="textBase" class="text-base-400 mb-8">
+          Access all our programmes on the Course Hub. Subscribe for updates on new courses and exclusive early access.
+        </Text>
+        <div class="flex flex-wrap justify-center gap-4">
+          <Button variant="accent" size="lg" isLink href="https://coursehub.mindmekka.com" target="_blank">
+            Go to Course Hub
+          </Button>
+          <Button variant="none" size="lg" isLink href="/subscribe" class="text-white hover:text-accent-400">
+            Subscribe for Updates →
+          </Button>
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+</BaseLayout>
+

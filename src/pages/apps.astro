@@ -1,0 +1,221 @@
+---
+// Layout
+import BaseLayout from "@/layouts/BaseLayout.astro";
+// Fundations
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Button from "@/components/fundations/elements/Button.astro";
+
+const apps = [
+  {
+    name: "ATLAS",
+    tagline: "Task Management That Knows When You're Stuck",
+    description: "Automatically detects stalled tasks and enables team takeovers. Never let work go dry again.",
+    icon: "🌐",
+    color: "from-teal-500 to-blue-600",
+    features: ["48hr stagnation detection", "Task takeover system", "Kanban boards"],
+    url: "#",
+    status: "Coming Soon",
+  },
+  {
+    name: "Torpydo",
+    tagline: "Stop Overpaying for Subscriptions",
+    description: "Automatically finds lifetime deals and coupon codes for your recurring expenses. Save thousands every year.",
+    icon: "🚀",
+    color: "from-yellow-400 to-amber-500",
+    features: ["Deal scanner", "AI matcher", "Savings alerts"],
+    url: "https://app.torpydo.co",
+    status: "Live",
+  },
+  {
+    name: "CV Writer",
+    tagline: "Build a Job-Winning CV in Minutes",
+    description: "Create a professional, keyword-optimised CV that gets past ATS systems and catches the eye of hiring managers.",
+    icon: "📄",
+    color: "from-violet-500 to-purple-600",
+    features: ["ATS-friendly templates", "Keyword optimization", "Cover letter builder"],
+    url: "#",
+    status: "Coming Soon",
+  },
+  {
+    name: "MailGlyder",
+    tagline: "Draft, Repurpose, and Queue Newsletters Fast",
+    description: "AI-powered system to generate topic ideas, write first drafts, and repurpose content for your newsletter.",
+    icon: "✉️",
+    color: "from-sky-400 to-cyan-500",
+    features: ["Topic ideation", "Repurpose engine", "Queue management"],
+    url: "#",
+    status: "Coming Soon",
+  },
+  {
+    name: "Promotheus",
+    tagline: "Master the Art of AI Communication",
+    description: "The guided prompt engineering system. Transform from casual AI user into a sophisticated operator.",
+    icon: "🧠",
+    color: "from-rose-500 to-pink-600",
+    features: ["Role-aware prompts", "Workflow builder", "Pre-built kits"],
+    url: "#",
+    status: "Coming Soon",
+  },
+  {
+    name: "TubePilot",
+    tagline: "Your YouTube Content, Ready in 5 Minutes",
+    description: "Generate scripts, voiceovers, and thumbnails — all in one place. Built specifically for YouTube creators.",
+    icon: "🎬",
+    color: "from-red-500 to-orange-500",
+    features: ["Script generator", "AI voiceover", "Thumbnail creator"],
+    url: "#",
+    status: "Coming Soon",
+  },
+];
+---
+
+<BaseLayout 
+  title="Apps | MindMekka"
+  description="A suite of tools for modern builders. Simple, focused apps designed to solve specific problems without the bloat."
+>
+  <!-- Hero -->
+  <section class="py-20 md:py-32 bg-gradient-to-br from-base-950 via-base-900 to-base-950 relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(236,72,153,0.1),transparent_50%)]"></div>
+    <Wrapper variant="standard" class="relative">
+      <div class="max-w-3xl">
+        <Text tag="p" variant="textXS" class="text-accent-400 font-bold uppercase tracking-wider mb-4">
+          MindMekka Apps
+        </Text>
+        <Text tag="h1" variant="display2XL" class="text-white font-bold mb-6">
+          Tools Built for <span class="text-accent-400">Modern Builders</span>
+        </Text>
+        <Text tag="p" variant="textLG" class="text-base-300 mb-8">
+          Simple, focused apps designed to solve specific problems without the bloat. Each tool does one thing exceptionally well.
+        </Text>
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- Apps Grid -->
+  <section id="apps" class="py-20 md:py-28">
+    <Wrapper variant="standard">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {apps.map((app) => (
+          <article class="group relative rounded-3xl bg-white border border-base-200 overflow-hidden hover:shadow-2xl hover:shadow-base-200/50 transition-all duration-300">
+            {/* Gradient Header */}
+            <div class={`h-32 bg-gradient-to-br ${app.color} flex items-center justify-center relative`}>
+              <span class="text-6xl filter drop-shadow-lg">{app.icon}</span>
+              {/* Status Badge */}
+              <div class="absolute top-4 right-4">
+                <span class:list={[
+                  "text-xs font-bold px-3 py-1 rounded-full",
+                  app.status === "Live" && "bg-green-500 text-white",
+                  app.status === "Coming Soon" && "bg-white/90 text-base-700",
+                ]}>
+                  {app.status}
+                </span>
+              </div>
+            </div>
+
+            {/* Content */}
+            <div class="p-6">
+              <Text tag="h2" variant="textLG" class="text-base-900 font-bold mb-1">
+                {app.name}
+              </Text>
+              <Text tag="p" variant="textXS" class="text-accent-500 font-medium mb-3">
+                {app.tagline}
+              </Text>
+              <Text tag="p" variant="textSM" class="text-base-600 mb-4">
+                {app.description}
+              </Text>
+
+              {/* Features */}
+              <div class="flex flex-wrap gap-2 mb-6">
+                {app.features.map((feature) => (
+                  <span class="text-xs px-2 py-1 rounded-md bg-base-100 text-base-600">
+                    {feature}
+                  </span>
+                ))}
+              </div>
+
+              {/* CTA */}
+              {app.status === "Live" ? (
+                <a 
+                  href={app.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center w-full px-6 py-3 rounded-full bg-base-900 hover:bg-accent-500 text-white font-medium transition-colors"
+                >
+                  Launch App →
+                </a>
+              ) : (
+                <button 
+                  disabled
+                  class="inline-flex items-center justify-center w-full px-6 py-3 rounded-full bg-base-100 text-base-400 font-medium cursor-not-allowed"
+                >
+                  Coming Soon
+                </button>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- Built for Builders -->
+  <section class="py-20 md:py-28 bg-base-50">
+    <Wrapper variant="standard">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <Text tag="h2" variant="displaySM" class="text-base-900 font-bold mb-4">
+          Why MindMekka Apps?
+        </Text>
+        <Text tag="p" variant="textBase" class="text-base-600">
+          Every app in our suite is designed with the same philosophy: do one thing exceptionally well.
+        </Text>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center p-8 rounded-2xl bg-white border border-base-200">
+          <div class="text-4xl mb-4">⚡</div>
+          <Text tag="h3" variant="textSM" class="text-base-900 font-bold mb-2">
+            Zero Bloat
+          </Text>
+          <Text tag="p" variant="textXS" class="text-base-600">
+            Each app focuses on solving one problem well. No feature creep, no overwhelm.
+          </Text>
+        </div>
+        <div class="text-center p-8 rounded-2xl bg-white border border-base-200">
+          <div class="text-4xl mb-4">🔗</div>
+          <Text tag="h3" variant="textSM" class="text-base-900 font-bold mb-2">
+            Built to Connect
+          </Text>
+          <Text tag="p" variant="textXS" class="text-base-600">
+            Our apps work together seamlessly. Data flows where you need it.
+          </Text>
+        </div>
+        <div class="text-center p-8 rounded-2xl bg-white border border-base-200">
+          <div class="text-4xl mb-4">🎯</div>
+          <Text tag="h3" variant="textSM" class="text-base-900 font-bold mb-2">
+            Builder-First
+          </Text>
+          <Text tag="p" variant="textXS" class="text-base-600">
+            Designed by builders, for builders. No corporate complexity.
+          </Text>
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 md:py-28 bg-accent-500">
+    <Wrapper variant="standard">
+      <div class="text-center max-w-2xl mx-auto">
+        <Text tag="h2" variant="displaySM" class="text-white font-bold mb-4">
+          Stay in the Loop
+        </Text>
+        <Text tag="p" variant="textBase" class="text-accent-100 mb-8">
+          Get notified when new apps launch. Plus weekly insights on building smarter.
+        </Text>
+        <Button variant="default" size="lg" isLink href="/subscribe">
+          Subscribe for Updates
+        </Button>
+      </div>
+    </Wrapper>
+  </section>
+</BaseLayout>

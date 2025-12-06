@@ -1,0 +1,179 @@
+---
+// Layout
+import BaseLayout from "@/layouts/BaseLayout.astro";
+// Fundations
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+
+// Tool embeds - update src with your actual embed URLs
+const tools = [
+  {
+    name: "Content Planner",
+    description: "Plan your content calendar",
+    embedUrl: "", // Add embed URL
+    icon: "📅",
+  },
+  {
+    name: "System Builder",
+    description: "Design business systems",
+    embedUrl: "", // Add embed URL
+    icon: "🔧",
+  },
+  {
+    name: "Launch Tracker",
+    description: "Track product launches",
+    embedUrl: "", // Add embed URL
+    icon: "🚀",
+  },
+  {
+    name: "Growth Dashboard",
+    description: "Monitor key metrics",
+    embedUrl: "", // Add embed URL
+    icon: "📊",
+  },
+  {
+    name: "Idea Validator",
+    description: "Test before you build",
+    embedUrl: "", // Add embed URL
+    icon: "💡",
+  },
+  {
+    name: "Revenue Calculator",
+    description: "Know your numbers",
+    embedUrl: "", // Add embed URL
+    icon: "💰",
+  },
+  {
+    name: "Headline Analyzer",
+    description: "Craft better headlines",
+    embedUrl: "", // Add embed URL
+    icon: "✍️",
+  },
+  {
+    name: "CTA Generator",
+    description: "Write compelling CTAs",
+    embedUrl: "", // Add embed URL
+    icon: "🎯",
+  },
+  {
+    name: "Pricing Calculator",
+    description: "Price your products right",
+    embedUrl: "", // Add embed URL
+    icon: "🏷️",
+  },
+  {
+    name: "ROI Calculator",
+    description: "Measure your returns",
+    embedUrl: "", // Add embed URL
+    icon: "📈",
+  },
+  {
+    name: "Time Blocker",
+    description: "Plan focused work sessions",
+    embedUrl: "", // Add embed URL
+    icon: "⏰",
+  },
+  {
+    name: "Goal Tracker",
+    description: "Stay on target",
+    embedUrl: "", // Add embed URL
+    icon: "🎪",
+  },
+];
+---
+
+<BaseLayout 
+  title="Free Tools | MindMekka"
+  description="Free tools for modern builders. Calculators, planners, and utilities to help you build smarter."
+>
+  <!-- Hero -->
+  <section class="py-16 md:py-24 bg-gradient-to-b from-accent-50 to-white">
+    <Wrapper variant="standard">
+      <div class="text-center max-w-2xl mx-auto">
+        <Text tag="p" variant="textXS" class="text-accent-500 font-bold uppercase tracking-wider mb-4">
+          Free Tools
+        </Text>
+        <Text tag="h1" variant="display2XL" class="text-base-900 font-bold mb-4">
+          Build Smarter, Not Harder
+        </Text>
+        <Text tag="p" variant="textLG" class="text-base-600">
+          Simple, focused tools to help you plan, calculate, and execute. All free, no signup required.
+        </Text>
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- Tools Grid -->
+  <section class="py-16 md:py-24">
+    <Wrapper variant="standard">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {tools.map((tool, index) => (
+          <div class="group rounded-2xl border border-base-200 bg-white overflow-hidden hover:border-accent-300 hover:shadow-lg hover:shadow-accent-100/30 transition-all">
+            {/* Tool Header */}
+            <div class="p-4 border-b border-base-100 bg-base-50">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">{tool.icon}</span>
+                <div>
+                  <Text tag="h2" variant="textSM" class="text-base-900 font-bold group-hover:text-accent-600 transition-colors">
+                    {tool.name}
+                  </Text>
+                  <Text tag="p" variant="textXS" class="text-base-500">
+                    {tool.description}
+                  </Text>
+                </div>
+              </div>
+            </div>
+            
+            {/* Embed Container */}
+            <div class="aspect-[4/3] bg-base-50 relative">
+              {tool.embedUrl ? (
+                <iframe 
+                  src={tool.embedUrl}
+                  class="absolute inset-0 w-full h-full border-0"
+                  loading="lazy"
+                  title={tool.name}
+                />
+              ) : (
+                <div class="absolute inset-0 flex items-center justify-center text-base-300">
+                  <div class="text-center p-4">
+                    <span class="text-4xl block mb-2">{tool.icon}</span>
+                    <Text tag="p" variant="textXS" class="text-base-400">
+                      Coming Soon
+                    </Text>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 md:py-24 bg-base-950">
+    <Wrapper variant="standard">
+      <div class="text-center max-w-2xl mx-auto">
+        <Text tag="h2" variant="displaySM" class="text-white font-bold mb-4">
+          Want More?
+        </Text>
+        <Text tag="p" variant="textBase" class="text-base-400 mb-8">
+          These free tools are just the start. Explore our full app suite and programmes for deeper systems.
+        </Text>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="/apps" class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-accent-500 hover:bg-accent-400 text-white font-medium transition-colors">
+            Explore Apps
+          </a>
+          <a href="/programmes" class="inline-flex items-center justify-center px-8 py-4 rounded-full text-white hover:text-accent-400 font-medium transition-colors">
+            View Programmes →
+          </a>
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+</BaseLayout>
+
+
+
+
+

@@ -1,0 +1,123 @@
+---
+// Layout
+import BaseLayout from "@/layouts/BaseLayout.astro";
+// Fundations
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Button from "@/components/fundations/elements/Button.astro";
+---
+
+<BaseLayout 
+  title="About MindMekka | We Build Systems for Builders"
+  description="Learn about MindMekka's mission to create tools and training for entrepreneurs. We focus on actionable strategies for content, marketing, and product."
+>
+  <!-- Hero -->
+  <section class="py-20 md:py-32">
+    <Wrapper variant="standard">
+      <div class="grid grid-cols-1 gap-12 md:grid-cols-3 border-b pb-16 border-base-200">
+        <div>
+          <Text tag="h1" variant="textSM" class="text-base-900 font-bold uppercase">
+            About MindMekka
+          </Text>
+        </div>
+        <div class="md:col-span-2">
+          <Text tag="p" variant="displayXS" class="text-base-900 font-bold mb-8">
+            We build systems for modern builders.
+          </Text>
+          <div class="space-y-6">
+            <Text tag="p" variant="textBase" class="text-base-600">
+              MindMekka was created to empower entrepreneurs, creators, and indie teams with resources that make a real difference. Our mission is simple: to help modern builders turn ideas into reality through systems that prioritize action, efficiency, and sustainable growth.
+            </Text>
+            <Text tag="p" variant="textBase" class="text-base-600">
+              What began as a humble set of field notes has grown into a comprehensive ecosystem—offering tools, playbooks, and learning experiences honed in the real world. We don't just talk about strategies; we build them into every template, guide, and program, always putting practicality above theory.
+            </Text>
+            <Text tag="p" variant="textBase" class="text-base-600">
+              Our focus has always been on providing actionable solutions that support you at every stage—from ideation and content systems to launching new products and scaling up. We're passionate about eliminating the overwhelm of scattered tools and information, and instead, offer an integrated approach that gets real results.
+            </Text>
+          </div>
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- Stats -->
+  <section class="py-20 md:py-28 bg-base-50">
+    <Wrapper variant="standard">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <Text tag="p" variant="display2XL" class="text-accent-500 font-bold">150K+</Text>
+          <Text tag="p" variant="textSM" class="text-base-600">Students Worldwide</Text>
+        </div>
+        <div class="text-center">
+          <Text tag="p" variant="display2XL" class="text-accent-500 font-bold">100+</Text>
+          <Text tag="p" variant="textSM" class="text-base-600">Countries Reached</Text>
+        </div>
+        <div class="text-center">
+          <Text tag="p" variant="display2XL" class="text-accent-500 font-bold">15+</Text>
+          <Text tag="p" variant="textSM" class="text-base-600">Active Programmes</Text>
+        </div>
+        <div class="text-center">
+          <Text tag="p" variant="display2XL" class="text-accent-500 font-bold">4.8</Text>
+          <Text tag="p" variant="textSM" class="text-base-600">Average Rating</Text>
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- Our Approach -->
+  <section class="py-20 md:py-28">
+    <Wrapper variant="standard">
+      <div class="grid grid-cols-1 gap-12 md:grid-cols-3 border-b pb-16 border-base-200">
+        <div class="md:sticky md:top-32 self-start">
+          <Text tag="h2" variant="textSM" class="text-base-900 font-bold uppercase mb-4">
+            Our Approach
+          </Text>
+        </div>
+        <div class="md:col-span-2 space-y-12">
+          <div>
+            <Text tag="h3" variant="textLG" class="text-base-900 font-bold mb-3">
+              Practical Over Theoretical
+            </Text>
+            <Text tag="p" variant="textBase" class="text-base-600">
+              Every resource we create has been tested in real businesses. We focus on what actually works, not what sounds good in theory. Our playbooks come from the trenches.
+            </Text>
+          </div>
+          <div>
+            <Text tag="h3" variant="textLG" class="text-base-900 font-bold mb-3">
+              Systems Over Tactics
+            </Text>
+            <Text tag="p" variant="textBase" class="text-base-600">
+              We believe in building sustainable systems rather than chasing fleeting tactics. Our programmes teach you how to create machines that work for you long-term.
+            </Text>
+          </div>
+          <div>
+            <Text tag="h3" variant="textLG" class="text-base-900 font-bold mb-3">
+              Integrated Ecosystem
+            </Text>
+            <Text tag="p" variant="textBase" class="text-base-600">
+              Our tools, templates, and training all work together. Whether you're using our apps, following our courses, or implementing our playbooks, everything connects.
+            </Text>
+          </div>
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 md:py-28 bg-base-950">
+    <Wrapper variant="standard">
+      <div class="text-center max-w-2xl mx-auto">
+        <Text tag="h2" variant="displaySM" class="text-white font-bold mb-4">
+          Join Our Community
+        </Text>
+        <Text tag="p" variant="textBase" class="text-base-400 mb-8">
+          To date, MindMekka has served over 150,000 learners worldwide. We're about to launch a unified course hub—subscribe for early access.
+        </Text>
+        <Button variant="accent" size="lg" isLink href="/subscribe">
+          Subscribe for Updates
+        </Button>
+      </div>
+    </Wrapper>
+  </section>
+</BaseLayout>
+
